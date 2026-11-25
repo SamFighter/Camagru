@@ -1,0 +1,25 @@
+services:
+  web:
+    build: ./docker/php
+    ports:
+      - "8080:80"
+    volumes:
+      - ./src:/var/www/html
+    env_file: .env
+    depends_on:
+      - db
+      - mailpit
+
+  db:
+    image: postgres:16
+    env_file: .env
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  mailpit:
+    image: axllent/mailpit
+    ports:
+      - "8025:8025"
+
+volumes:
+  db_data:
