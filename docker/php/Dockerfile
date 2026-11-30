@@ -15,3 +15,7 @@ RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' \
 
 COPY msmtprc /etc/msmtprc
 COPY php.ini /usr/local/etc/php/conf.d/camagru.ini
+
+RUN printf '<Directory /var/www/html/public>\n    FallbackResource /index.php\n</Directory>\n' \
+    > /etc/apache2/conf-available/camagru.conf \
+    && a2enconf camagru
