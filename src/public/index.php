@@ -3,13 +3,20 @@
 $url = $_SERVER['REQUEST_URI'];
 $path = parse_url($url, PHP_URL_PATH);
 
-if ($path === '/') {
-    $title = "Camagru";
+function viewsBuilder(string $view, string $title) {
     require __DIR__ . '/../app/views/partials/header.php';
-    require __DIR__ . '/../app/views/homepage.php';
+    require __DIR__ . '/../app/views/' . $view . '.php';
     require __DIR__ . '/../app/views/partials/footer.php';
-} else {
-    $title = "Camagru";
-    require __DIR__ . '/../app/views/error404.php';
+}
+
+if ($path === '/') {
+    viewsBuilder("homepage", "Camagru");
+} 
+elseif ($path === '/register') {
+    viewsBuilder("register", "Camagru");
+} 
+else {
+    http_response_code(404);
+    viewsBuilder("error404", "Camagru");
 }
 ?>
