@@ -4,7 +4,7 @@ $url = $_SERVER['REQUEST_URI'];
 $path = parse_url($url, PHP_URL_PATH);
 $errors = [];
 
-function viewsBuilder(string $view, string $title) {
+function viewsBuilder(string $view, string $title, $errors = []) {
     require __DIR__ . '/../app/views/partials/header.php';
     require __DIR__ . '/../app/views/' . $view . '.php';
     require __DIR__ . '/../app/views/partials/footer.php';
@@ -74,16 +74,16 @@ if ($path === '/') {
 } 
 elseif ($path === '/register') {
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-        $name = trim($_POST['username'] ?? '');
-        $errors = array_merge($errors, checkUsername($name));
+        $value = trim($_POST['username'] ?? '');
+        $errors = array_merge($errors, checkUsername($value));
 
-        $mail = trim($_POST['email'] ?? '');
-        $errors = array_merge($errors, checkEmail($mail));
+        $value = trim($_POST['email'] ?? '');
+        $errors = array_merge($errors, checkEmail($value));
 
-        $pswd = $_POST['password'] ?? '';
-        $errors = array_merge($errors, checkPassword($pswd));
+        $value = $_POST['password'] ?? '';
+        $errors = array_merge($errors, checkPassword($value));
     }
-    viewsBuilder("register", "Camagru");
+    viewsBuilder("register", "Camagru", $errors);
 } 
 else {
     http_response_code(404);
