@@ -1,5 +1,7 @@
 <?php
 
+require_once __DIR__ . '/../app/core/database.php';
+
 $url = $_SERVER['REQUEST_URI'];
 $path = parse_url($url, PHP_URL_PATH);
 $errors = [];
@@ -83,6 +85,7 @@ elseif ($path === '/register') {
         $value = $_POST['password'] ?? '';
         $errors = array_merge($errors, checkPassword($value));
     }
+    $pdo = connectDB();
     viewsBuilder("register", "Camagru", $errors);
 } 
 else {
